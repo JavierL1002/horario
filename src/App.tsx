@@ -16,31 +16,39 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <div className="dark">
-          <AuthGate>
-            <MainLayout>
-              <Routes>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="/research" element={<ResearchLab />} />
-                <Route path="/library" element={<Library />} />
-                <Route path="/university" element={<University />} />
-                <Route path="/english" element={<EnglishHub />} />
-                <Route path="/tasks" element={<Tasks />} />
-                <Route path="/stats" element={<Statistics />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </MainLayout>
-          </AuthGate>
-        </div>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<Dashboard />} />
+      <Route path="/research" element={<ResearchLab />} />
+      <Route path="/library" element={<Library />} />
+      <Route path="/university" element={<University />} />
+      <Route path="/english" element={<EnglishHub />} />
+      <Route path="/tasks" element={<Tasks />} />
+      <Route path="/stats" element={<Statistics />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <div className="dark">
+            <AuthGate>
+              <MainLayout>
+                <AppRoutes />
+              </MainLayout>
+            </AuthGate>
+          </div>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
 
 export default App;

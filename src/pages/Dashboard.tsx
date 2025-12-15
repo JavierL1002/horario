@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { CheckCircle2, Clock, BookOpen, Target, Calendar } from 'lucide-react';
 import { format, isToday, isBefore, startOfDay } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 export default function Dashboard() {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -84,7 +85,7 @@ export default function Dashboard() {
     activeBooks.forEach((book) => {
       scheduleItems.push({
         time: `${currentHour.toString().padStart(2, '0')}:00`,
-        title: `Read: ${book.title}`,
+        title: `Leer: ${book.title}`,
         type: 'book',
         id: book.id,
         duration: 45,
@@ -96,7 +97,7 @@ export default function Dashboard() {
     if (currentHour < 18) {
       scheduleItems.push({
         time: `${currentHour.toString().padStart(2, '0')}:00`,
-        title: 'English Practice',
+        title: 'Práctica de Inglés',
         type: 'english',
         duration: 30,
       });
@@ -131,6 +132,16 @@ export default function Dashboard() {
     }
   };
 
+  const getTypeLabel = (type: string) => {
+    switch (type) {
+      case 'task': return 'tarea';
+      case 'book': return 'libro';
+      case 'english': return 'inglés';
+      case 'research': return 'investigación';
+      default: return type;
+    }
+  };
+
   const progressPercentage = todayStats.total > 0 
     ? Math.round((todayStats.completed / todayStats.total) * 100) 
     : 0;
@@ -138,9 +149,9 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Inicio</h1>
         <p className="text-muted-foreground mt-1">
-          {format(new Date(), 'EEEE, MMMM d, yyyy')}
+          {format(new Date(), "EEEE, d 'de' MMMM 'de' yyyy", { locale: es })}
         </p>
       </div>
 
@@ -153,7 +164,7 @@ export default function Dashboard() {
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Tasks Done</p>
+                <p className="text-sm text-muted-foreground">Tareas Hechas</p>
                 <p className="text-2xl font-bold">{todayStats.completed}/{todayStats.total}</p>
               </div>
             </div>
@@ -167,7 +178,7 @@ export default function Dashboard() {
                 <Clock className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Study Time</p>
+                <p className="text-sm text-muted-foreground">Tiempo de Estudio</p>
                 <p className="text-2xl font-bold">{Math.floor(todayStats.studyMinutes / 60)}h {todayStats.studyMinutes % 60}m</p>
               </div>
             </div>
@@ -181,7 +192,7 @@ export default function Dashboard() {
                 <BookOpen className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Active Books</p>
+                <p className="text-sm text-muted-foreground">Libros Activos</p>
                 <p className="text-2xl font-bold">{books.filter(b => b.status === 'reading').length}</p>
               </div>
             </div>
@@ -195,7 +206,7 @@ export default function Dashboard() {
                 <Target className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Progress</p>
+                <p className="text-sm text-muted-foreground">Progreso</p>
                 <p className="text-2xl font-bold">{progressPercentage}%</p>
               </div>
             </div>
@@ -208,13 +219,13 @@ export default function Dashboard() {
         <CardHeader className="border-b-2 border-border">
           <CardTitle className="flex items-center gap-2">
             <Target className="w-5 h-5" />
-            Today's Progress
+            Progreso de Hoy
           </CardTitle>
         </CardHeader>
         <CardContent className="p-6">
           <div className="space-y-2">
             <div className="flex justify-between text-sm">
-              <span>Overall Completion</span>
+              <span>Completado General</span>
               <span className="font-mono">{progressPercentage}%</span>
             </div>
             <Progress value={progressPercentage} className="h-3 border-2 border-border" />
@@ -228,13 +239,13 @@ export default function Dashboard() {
           <CardHeader className="border-b-2 border-border">
             <CardTitle className="flex items-center gap-2">
               <Calendar className="w-5 h-5" />
-              Today's Schedule
+              Horario de Hoy
             </CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             {schedule.length === 0 ? (
               <div className="p-6 text-center text-muted-foreground">
-                <p>No items scheduled. Add tasks or books to generate a schedule!</p>
+                <p>No hay actividades programadas. ¡Agrega tareas o libros para generar un horario!</p>
               </div>
             ) : (
               <div className="divide-y-2 divide-border">
@@ -242,7 +253,7 @@ export default function Dashboard() {
                   <div key={index} className="p-4 flex items-center gap-4 hover:bg-accent transition-colors">
                     <span className="font-mono text-sm w-14">{item.time}</span>
                     <Badge className={`${getTypeColor(item.type)} border-2 border-border`}>
-                      {item.type}
+                      {getTypeLabel(item.type)}
                     </Badge>
                     <span className="flex-1 font-medium">{item.title}</span>
                     <span className="text-sm text-muted-foreground">{item.duration}m</span>
@@ -258,13 +269,13 @@ export default function Dashboard() {
           <CardHeader className="border-b-2 border-border">
             <CardTitle className="flex items-center gap-2">
               <Clock className="w-5 h-5" />
-              Urgent Tasks
+              Tareas Urgentes
             </CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             {tasks.length === 0 ? (
               <div className="p-6 text-center text-muted-foreground">
-                <p>No pending tasks. Great job!</p>
+                <p>No hay tareas pendientes. ¡Buen trabajo!</p>
               </div>
             ) : (
               <div className="divide-y-2 divide-border">
@@ -278,7 +289,7 @@ export default function Dashboard() {
                       <span className="flex-1 font-medium">{task.title}</span>
                       {task.due_date && (
                         <span className={`text-sm ${isOverdue ? 'text-destructive' : 'text-muted-foreground'}`}>
-                          {format(new Date(task.due_date), 'MMM d')}
+                          {format(new Date(task.due_date), "d 'de' MMM", { locale: es })}
                         </span>
                       )}
                     </div>

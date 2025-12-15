@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Plus, ListTodo, X, Calendar } from 'lucide-react';
 import { toast } from 'sonner';
 import { format, isToday, isBefore, startOfDay } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 export default function Tasks() {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -55,7 +56,7 @@ export default function Tasks() {
     });
 
     if (!error) {
-      toast.success('Task added!');
+      toast.success('¡Tarea agregada!');
       setNewTask({ title: '', description: '', due_date: '', subject_id: '', priority: 0 });
       setIsAddOpen(false);
       fetchTasks();
@@ -69,7 +70,7 @@ export default function Tasks() {
       .eq('id', id);
 
     if (!error) {
-      toast.success(completed ? 'Task completed!' : 'Task uncompleted');
+      toast.success(completed ? '¡Tarea completada!' : 'Tarea marcada como pendiente');
       fetchTasks();
     }
   };
@@ -77,7 +78,7 @@ export default function Tasks() {
   const deleteTask = async (id: string) => {
     const { error } = await supabase.from('tasks').delete().eq('id', id);
     if (!error) {
-      toast.success('Task deleted!');
+      toast.success('¡Tarea eliminada!');
       fetchTasks();
     }
   };
@@ -102,35 +103,35 @@ export default function Tasks() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Tasks & Deadlines</h1>
-          <p className="text-muted-foreground mt-1">Manage your todos and deadlines</p>
+          <h1 className="text-3xl font-bold tracking-tight">Tareas y Entregas</h1>
+          <p className="text-muted-foreground mt-1">Gestiona tus pendientes y fechas límite</p>
         </div>
         <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
           <DialogTrigger asChild>
             <Button className="border-2 border-border">
               <Plus className="w-4 h-4 mr-2" />
-              Add Task
+              Agregar Tarea
             </Button>
           </DialogTrigger>
           <DialogContent className="border-2 border-border">
             <DialogHeader>
-              <DialogTitle>Add New Task</DialogTitle>
+              <DialogTitle>Agregar Nueva Tarea</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <Input
-                placeholder="Task title"
+                placeholder="Título de la tarea"
                 value={newTask.title}
                 onChange={(e) => setNewTask({ ...newTask, title: e.target.value })}
                 className="border-2 border-border"
               />
               <Textarea
-                placeholder="Description (optional)"
+                placeholder="Descripción (opcional)"
                 value={newTask.description}
                 onChange={(e) => setNewTask({ ...newTask, description: e.target.value })}
                 className="border-2 border-border"
               />
               <div>
-                <label className="text-sm font-medium mb-2 block">Due Date (optional)</label>
+                <label className="text-sm font-medium mb-2 block">Fecha Límite (opcional)</label>
                 <Input
                   type="date"
                   value={newTask.due_date}
@@ -143,7 +144,7 @@ export default function Tasks() {
                 onValueChange={(v) => setNewTask({ ...newTask, subject_id: v })}
               >
                 <SelectTrigger className="border-2 border-border">
-                  <SelectValue placeholder="Link to subject (optional)" />
+                  <SelectValue placeholder="Vincular a materia (opcional)" />
                 </SelectTrigger>
                 <SelectContent>
                   {subjects.map((subject) => (
@@ -158,16 +159,16 @@ export default function Tasks() {
                 onValueChange={(v) => setNewTask({ ...newTask, priority: parseInt(v) })}
               >
                 <SelectTrigger className="border-2 border-border">
-                  <SelectValue placeholder="Priority" />
+                  <SelectValue placeholder="Prioridad" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="0">Low Priority</SelectItem>
-                  <SelectItem value="1">Medium Priority</SelectItem>
-                  <SelectItem value="2">High Priority</SelectItem>
+                  <SelectItem value="0">Prioridad Baja</SelectItem>
+                  <SelectItem value="1">Prioridad Media</SelectItem>
+                  <SelectItem value="2">Prioridad Alta</SelectItem>
                 </SelectContent>
               </Select>
               <Button onClick={addTask} className="w-full border-2 border-border">
-                Add Task
+                Agregar Tarea
               </Button>
             </div>
           </DialogContent>
@@ -181,21 +182,21 @@ export default function Tasks() {
           onClick={() => setFilter('pending')}
           className="border-2 border-border"
         >
-          Pending ({tasks.filter(t => !t.completed).length})
+          Pendientes ({tasks.filter(t => !t.completed).length})
         </Button>
         <Button
           variant={filter === 'completed' ? 'default' : 'outline'}
           onClick={() => setFilter('completed')}
           className="border-2 border-border"
         >
-          Completed ({tasks.filter(t => t.completed).length})
+          Completadas ({tasks.filter(t => t.completed).length})
         </Button>
         <Button
           variant={filter === 'all' ? 'default' : 'outline'}
           onClick={() => setFilter('all')}
           className="border-2 border-border"
         >
-          All ({tasks.length})
+          Todas ({tasks.length})
         </Button>
       </div>
 
@@ -204,15 +205,15 @@ export default function Tasks() {
           <CardContent className="p-12 text-center">
             <ListTodo className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
             <h3 className="text-lg font-medium mb-2">
-              {filter === 'completed' ? 'No completed tasks' : 'No tasks yet'}
+              {filter === 'completed' ? 'No hay tareas completadas' : 'No hay tareas'}
             </h3>
             <p className="text-muted-foreground mb-4">
-              {filter === 'completed' ? 'Complete some tasks to see them here' : 'Add tasks to stay organized'}
+              {filter === 'completed' ? 'Completa algunas tareas para verlas aquí' : 'Agrega tareas para mantenerte organizado'}
             </p>
             {filter !== 'completed' && (
               <Button onClick={() => setIsAddOpen(true)} className="border-2 border-border">
                 <Plus className="w-4 h-4 mr-2" />
-                Add First Task
+                Agregar Primera Tarea
               </Button>
             )}
           </CardContent>
@@ -247,9 +248,9 @@ export default function Tasks() {
                         {task.due_date && (
                           <span className={`flex items-center gap-1 text-sm ${isOverdue ? 'text-destructive font-bold' : isDueToday ? 'text-chart-1 font-medium' : 'text-muted-foreground'}`}>
                             <Calendar className="w-3 h-3" />
-                            {isOverdue && 'OVERDUE: '}
-                            {isDueToday && 'TODAY: '}
-                            {format(new Date(task.due_date), 'MMM d, yyyy')}
+                            {isOverdue && 'ATRASADA: '}
+                            {isDueToday && 'HOY: '}
+                            {format(new Date(task.due_date), "d 'de' MMM, yyyy", { locale: es })}
                           </span>
                         )}
                         {subject && (

@@ -38,7 +38,7 @@ export default function ResearchLab() {
     });
 
     if (!error) {
-      toast.success('Research topic added!');
+      toast.success('¡Tema de investigación agregado!');
       setNewTopic({ title: '', description: '' });
       setIsAddOpen(false);
       fetchTopics();
@@ -52,7 +52,7 @@ export default function ResearchLab() {
       .eq('id', id);
 
     if (!error) {
-      toast.success('Topic updated!');
+      toast.success('¡Tema actualizado!');
       fetchTopics();
       if (selectedTopic?.id === id) {
         setSelectedTopic({ ...selectedTopic, ...updates });
@@ -63,7 +63,7 @@ export default function ResearchLab() {
   const deleteTopic = async (id: string) => {
     const { error } = await supabase.from('research_topics').delete().eq('id', id);
     if (!error) {
-      toast.success('Topic deleted!');
+      toast.success('¡Tema eliminado!');
       setSelectedTopic(null);
       fetchTopics();
     }
@@ -79,9 +79,9 @@ export default function ResearchLab() {
 
   const getStatusLabel = (status: ResearchStatus) => {
     switch (status) {
-      case 'to_research': return 'To Research';
-      case 'in_progress': return 'In Progress';
-      case 'mastered': return 'Mastered';
+      case 'to_research': return 'Por Investigar';
+      case 'in_progress': return 'En Progreso';
+      case 'mastered': return 'Dominado';
     }
   };
 
@@ -94,7 +94,7 @@ export default function ResearchLab() {
           className="border-2 border-border"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to Topics
+          Volver a Temas
         </Button>
 
         <Card className="border-2 border-border">
@@ -110,9 +110,9 @@ export default function ResearchLab() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="to_research">To Research</SelectItem>
-                    <SelectItem value="in_progress">In Progress</SelectItem>
-                    <SelectItem value="mastered">Mastered</SelectItem>
+                    <SelectItem value="to_research">Por Investigar</SelectItem>
+                    <SelectItem value="in_progress">En Progreso</SelectItem>
+                    <SelectItem value="mastered">Dominado</SelectItem>
                   </SelectContent>
                 </Select>
                 <Button
@@ -128,34 +128,34 @@ export default function ResearchLab() {
           </CardHeader>
           <CardContent className="p-6 space-y-6">
             <div>
-              <label className="text-sm font-medium mb-2 block">Description</label>
+              <label className="text-sm font-medium mb-2 block">Descripción</label>
               <Textarea
                 value={selectedTopic.description || ''}
                 onChange={(e) => setSelectedTopic({ ...selectedTopic, description: e.target.value })}
                 onBlur={() => updateTopic(selectedTopic.id, { description: selectedTopic.description })}
-                placeholder="What is this research about?"
+                placeholder="¿De qué trata esta investigación?"
                 className="border-2 border-border min-h-24"
               />
             </div>
 
             <div>
-              <label className="text-sm font-medium mb-2 block">What I've Learned</label>
+              <label className="text-sm font-medium mb-2 block">Lo que He Aprendido</label>
               <Textarea
                 value={selectedTopic.learned_content || ''}
                 onChange={(e) => setSelectedTopic({ ...selectedTopic, learned_content: e.target.value })}
                 onBlur={() => updateTopic(selectedTopic.id, { learned_content: selectedTopic.learned_content })}
-                placeholder="Key insights, discoveries, and learnings..."
+                placeholder="Ideas clave, descubrimientos y aprendizajes..."
                 className="border-2 border-border min-h-32"
               />
             </div>
 
             <div>
-              <label className="text-sm font-medium mb-2 block">Notes</label>
+              <label className="text-sm font-medium mb-2 block">Notas</label>
               <Textarea
                 value={selectedTopic.notes || ''}
                 onChange={(e) => setSelectedTopic({ ...selectedTopic, notes: e.target.value })}
                 onBlur={() => updateTopic(selectedTopic.id, { notes: selectedTopic.notes })}
-                placeholder="Additional notes, resources, links..."
+                placeholder="Notas adicionales, recursos, enlaces..."
                 className="border-2 border-border min-h-32"
               />
             </div>
@@ -169,35 +169,35 @@ export default function ResearchLab() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Research Lab</h1>
-          <p className="text-muted-foreground mt-1">Track and organize your research topics</p>
+          <h1 className="text-3xl font-bold tracking-tight">Investigación</h1>
+          <p className="text-muted-foreground mt-1">Organiza y rastrea tus temas de investigación</p>
         </div>
         <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
           <DialogTrigger asChild>
             <Button className="border-2 border-border">
               <Plus className="w-4 h-4 mr-2" />
-              New Topic
+              Nuevo Tema
             </Button>
           </DialogTrigger>
           <DialogContent className="border-2 border-border">
             <DialogHeader>
-              <DialogTitle>Add Research Topic</DialogTitle>
+              <DialogTitle>Agregar Tema de Investigación</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <Input
-                placeholder="Topic title"
+                placeholder="Título del tema"
                 value={newTopic.title}
                 onChange={(e) => setNewTopic({ ...newTopic, title: e.target.value })}
                 className="border-2 border-border"
               />
               <Textarea
-                placeholder="Brief description (optional)"
+                placeholder="Descripción breve (opcional)"
                 value={newTopic.description}
                 onChange={(e) => setNewTopic({ ...newTopic, description: e.target.value })}
                 className="border-2 border-border"
               />
               <Button onClick={addTopic} className="w-full border-2 border-border">
-                Add Topic
+                Agregar Tema
               </Button>
             </div>
           </DialogContent>
@@ -208,11 +208,11 @@ export default function ResearchLab() {
         <Card className="border-2 border-border">
           <CardContent className="p-12 text-center">
             <FlaskConical className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
-            <h3 className="text-lg font-medium mb-2">No research topics yet</h3>
-            <p className="text-muted-foreground mb-4">Start by adding a topic you want to research</p>
+            <h3 className="text-lg font-medium mb-2">No hay temas de investigación</h3>
+            <p className="text-muted-foreground mb-4">Comienza agregando un tema que quieras investigar</p>
             <Button onClick={() => setIsAddOpen(true)} className="border-2 border-border">
               <Plus className="w-4 h-4 mr-2" />
-              Add First Topic
+              Agregar Primer Tema
             </Button>
           </CardContent>
         </Card>

@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line } from 'recharts';
 import { Clock, BookOpen, CheckCircle2, Languages } from 'lucide-react';
 import { format, subDays, startOfDay, endOfDay } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 export default function Statistics() {
   const [sessions, setSessions] = useState<StudySession[]>([]);
@@ -62,17 +63,17 @@ export default function Statistics() {
     const minutes = daySessions.reduce((acc, s) => acc + s.duration_minutes, 0);
     
     return {
-      date: format(date, 'EEE'),
-      fullDate: format(date, 'MMM d'),
+      date: format(date, 'EEE', { locale: es }),
+      fullDate: format(date, "d 'de' MMM", { locale: es }),
       hours: Math.round((minutes / 60) * 10) / 10,
     };
   });
 
   // Book status distribution
   const bookStatusData = [
-    { name: 'Not Started', value: books.filter(b => b.status === 'not_started').length, color: 'hsl(var(--muted))' },
-    { name: 'Reading', value: books.filter(b => b.status === 'reading').length, color: 'hsl(var(--chart-4))' },
-    { name: 'Completed', value: books.filter(b => b.status === 'completed').length, color: 'hsl(var(--chart-2))' },
+    { name: 'Sin Empezar', value: books.filter(b => b.status === 'not_started').length, color: 'hsl(var(--muted))' },
+    { name: 'Leyendo', value: books.filter(b => b.status === 'reading').length, color: 'hsl(var(--chart-4))' },
+    { name: 'Completado', value: books.filter(b => b.status === 'completed').length, color: 'hsl(var(--chart-2))' },
   ].filter(d => d.value > 0);
 
   const COLORS = ['hsl(var(--chart-1))', 'hsl(var(--chart-2))', 'hsl(var(--chart-3))', 'hsl(var(--chart-4))', 'hsl(var(--chart-5))'];
@@ -80,8 +81,8 @@ export default function Statistics() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Statistics</h1>
-        <p className="text-muted-foreground mt-1">Track your study progress and achievements</p>
+        <h1 className="text-3xl font-bold tracking-tight">Estadísticas</h1>
+        <p className="text-muted-foreground mt-1">Rastrea tu progreso y logros de estudio</p>
       </div>
 
       {/* Summary Cards */}
@@ -93,7 +94,7 @@ export default function Statistics() {
                 <Clock className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Total Study Time</p>
+                <p className="text-sm text-muted-foreground">Tiempo Total de Estudio</p>
                 <p className="text-2xl font-bold">{Math.floor(totalStudyMinutes / 60)}h {totalStudyMinutes % 60}m</p>
               </div>
             </div>
@@ -107,7 +108,7 @@ export default function Statistics() {
                 <BookOpen className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Books Finished</p>
+                <p className="text-sm text-muted-foreground">Libros Terminados</p>
                 <p className="text-2xl font-bold">{completedBooks}</p>
               </div>
             </div>
@@ -135,7 +136,7 @@ export default function Statistics() {
                 <Languages className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">English Practice</p>
+                <p className="text-sm text-muted-foreground">Práctica de Inglés</p>
                 <p className="text-2xl font-bold">{Math.floor(totalEnglishMinutes / 60)}h {totalEnglishMinutes % 60}m</p>
               </div>
             </div>
@@ -147,7 +148,7 @@ export default function Statistics() {
         {/* Last 7 Days Chart */}
         <Card className="border-2 border-border">
           <CardHeader className="border-b-2 border-border">
-            <CardTitle>Study Hours (Last 7 Days)</CardTitle>
+            <CardTitle>Horas de Estudio (Últimos 7 Días)</CardTitle>
           </CardHeader>
           <CardContent className="p-4">
             {last7Days.some(d => d.hours > 0) ? (
@@ -174,7 +175,7 @@ export default function Statistics() {
               </ResponsiveContainer>
             ) : (
               <div className="h-[300px] flex items-center justify-center text-muted-foreground">
-                No study sessions in the last 7 days
+                No hay sesiones de estudio en los últimos 7 días
               </div>
             )}
           </CardContent>
@@ -183,7 +184,7 @@ export default function Statistics() {
         {/* Hours per Subject */}
         <Card className="border-2 border-border">
           <CardHeader className="border-b-2 border-border">
-            <CardTitle>Hours per Subject</CardTitle>
+            <CardTitle>Horas por Materia</CardTitle>
           </CardHeader>
           <CardContent className="p-4">
             {subjectHours.length > 0 ? (
@@ -207,7 +208,7 @@ export default function Statistics() {
               </ResponsiveContainer>
             ) : (
               <div className="h-[300px] flex items-center justify-center text-muted-foreground">
-                No study sessions recorded yet
+                No hay sesiones de estudio registradas
               </div>
             )}
           </CardContent>
@@ -216,7 +217,7 @@ export default function Statistics() {
         {/* Book Status */}
         <Card className="border-2 border-border">
           <CardHeader className="border-b-2 border-border">
-            <CardTitle>Book Status Distribution</CardTitle>
+            <CardTitle>Distribución de Libros</CardTitle>
           </CardHeader>
           <CardContent className="p-4">
             {bookStatusData.length > 0 ? (
@@ -244,7 +245,7 @@ export default function Statistics() {
               </ResponsiveContainer>
             ) : (
               <div className="h-[300px] flex items-center justify-center text-muted-foreground">
-                No books in your library yet
+                No hay libros en tu biblioteca
               </div>
             )}
           </CardContent>
@@ -253,14 +254,14 @@ export default function Statistics() {
         {/* English Practice Stats */}
         <Card className="border-2 border-border">
           <CardHeader className="border-b-2 border-border">
-            <CardTitle>English Practice Overview</CardTitle>
+            <CardTitle>Resumen de Práctica de Inglés</CardTitle>
           </CardHeader>
           <CardContent className="p-6">
             <div className="space-y-6">
               <div className="flex items-center justify-between p-4 border-2 border-border">
                 <div className="flex items-center gap-3">
                   <div className="w-3 h-8 bg-chart-1 border-2 border-border" />
-                  <span className="font-medium">Speaking Sessions</span>
+                  <span className="font-medium">Sesiones de Conversación</span>
                 </div>
                 <span className="text-2xl font-bold">
                   {englishLogs.filter(l => l.log_type === 'speaking').length}
@@ -270,7 +271,7 @@ export default function Statistics() {
               <div className="flex items-center justify-between p-4 border-2 border-border">
                 <div className="flex items-center gap-3">
                   <div className="w-3 h-8 bg-chart-2 border-2 border-border" />
-                  <span className="font-medium">Articles Read</span>
+                  <span className="font-medium">Artículos Leídos</span>
                 </div>
                 <span className="text-2xl font-bold">
                   {englishLogs.filter(l => l.log_type === 'reading').length}
@@ -280,7 +281,7 @@ export default function Statistics() {
               <div className="flex items-center justify-between p-4 border-2 border-border">
                 <div className="flex items-center gap-3">
                   <div className="w-3 h-8 bg-chart-3 border-2 border-border" />
-                  <span className="font-medium">Total Speaking Time</span>
+                  <span className="font-medium">Tiempo Total Hablando</span>
                 </div>
                 <span className="text-2xl font-bold">
                   {Math.floor(totalEnglishMinutes / 60)}h {totalEnglishMinutes % 60}m

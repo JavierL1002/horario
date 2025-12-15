@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Plus, BookOpen, X, ArrowLeft, Play, Calendar } from 'lucide-react';
 import { toast } from 'sonner';
 import { format, isBefore, startOfDay } from 'date-fns';
+import { es } from 'date-fns/locale';
 import { usePomodoroContext } from '@/contexts/PomodoroContext';
 
 export default function Library() {
@@ -58,7 +59,7 @@ export default function Library() {
     });
 
     if (!error) {
-      toast.success('Book added to library!');
+      toast.success('¡Libro agregado a la biblioteca!');
       setNewBook({ title: '', cover_image: '', deadline: '', total_pages: 0, subject_id: '' });
       setIsAddOpen(false);
       fetchBooks();
@@ -72,7 +73,7 @@ export default function Library() {
       .eq('id', id);
 
     if (!error) {
-      toast.success('Book updated!');
+      toast.success('¡Libro actualizado!');
       fetchBooks();
       if (selectedBook?.id === id) {
         setSelectedBook({ ...selectedBook, ...updates });
@@ -83,7 +84,7 @@ export default function Library() {
   const deleteBook = async (id: string) => {
     const { error } = await supabase.from('books').delete().eq('id', id);
     if (!error) {
-      toast.success('Book removed!');
+      toast.success('¡Libro eliminado!');
       setSelectedBook(null);
       fetchBooks();
     }
@@ -105,9 +106,9 @@ export default function Library() {
 
   const getStatusLabel = (status: BookStatus) => {
     switch (status) {
-      case 'not_started': return 'Not Started';
-      case 'reading': return 'Reading';
-      case 'completed': return 'Completed';
+      case 'not_started': return 'Sin Empezar';
+      case 'reading': return 'Leyendo';
+      case 'completed': return 'Completado';
     }
   };
 
@@ -120,16 +121,16 @@ export default function Library() {
           className="border-2 border-border"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
-          Exit Reading Mode
+          Salir del Modo Lectura
         </Button>
 
         <Card className="border-2 border-border">
           <CardHeader className="border-b-2 border-border">
-            <CardTitle className="text-2xl">📖 Reading: {selectedBook.title}</CardTitle>
+            <CardTitle className="text-2xl">📖 Leyendo: {selectedBook.title}</CardTitle>
           </CardHeader>
           <CardContent className="p-6 space-y-6">
             <div className="text-center py-8">
-              <p className="text-muted-foreground mb-4">Focus on your reading. The timer is running!</p>
+              <p className="text-muted-foreground mb-4">Concéntrate en tu lectura. ¡El temporizador está corriendo!</p>
               <div className="flex items-center justify-center gap-4">
                 <Input
                   type="number"
@@ -137,19 +138,19 @@ export default function Library() {
                   onChange={(e) => setSelectedBook({ ...selectedBook, current_page: parseInt(e.target.value) || 0 })}
                   onBlur={() => updateBook(selectedBook.id, { current_page: selectedBook.current_page })}
                   className="w-24 border-2 border-border text-center"
-                  placeholder="Page"
+                  placeholder="Página"
                 />
-                <span className="text-muted-foreground">of {selectedBook.total_pages} pages</span>
+                <span className="text-muted-foreground">de {selectedBook.total_pages} páginas</span>
               </div>
             </div>
 
             <div>
-              <label className="text-sm font-medium mb-2 block">Reading Notes</label>
+              <label className="text-sm font-medium mb-2 block">Notas de Lectura</label>
               <Textarea
                 value={selectedBook.notes || ''}
                 onChange={(e) => setSelectedBook({ ...selectedBook, notes: e.target.value })}
                 onBlur={() => updateBook(selectedBook.id, { notes: selectedBook.notes })}
-                placeholder="Take notes while reading..."
+                placeholder="Toma notas mientras lees..."
                 className="border-2 border-border min-h-48"
               />
             </div>
@@ -168,7 +169,7 @@ export default function Library() {
           className="border-2 border-border"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to Library
+          Volver a la Biblioteca
         </Button>
 
         <Card className="border-2 border-border">
@@ -181,7 +182,7 @@ export default function Library() {
                   className="border-2 border-border"
                 >
                   <Play className="w-4 h-4 mr-2" />
-                  Study Now
+                  Estudiar Ahora
                 </Button>
                 <Button
                   variant="destructive"
@@ -197,7 +198,7 @@ export default function Library() {
           <CardContent className="p-6 space-y-6">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-sm font-medium mb-2 block">Status</label>
+                <label className="text-sm font-medium mb-2 block">Estado</label>
                 <Select
                   value={selectedBook.status}
                   onValueChange={(value) => updateBook(selectedBook.id, { status: value as BookStatus })}
@@ -206,15 +207,15 @@ export default function Library() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="not_started">Not Started</SelectItem>
-                    <SelectItem value="reading">Reading</SelectItem>
-                    <SelectItem value="completed">Completed</SelectItem>
+                    <SelectItem value="not_started">Sin Empezar</SelectItem>
+                    <SelectItem value="reading">Leyendo</SelectItem>
+                    <SelectItem value="completed">Completado</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div>
-                <label className="text-sm font-medium mb-2 block">Deadline</label>
+                <label className="text-sm font-medium mb-2 block">Fecha Límite</label>
                 <Input
                   type="date"
                   value={selectedBook.deadline || ''}
@@ -226,7 +227,7 @@ export default function Library() {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-sm font-medium mb-2 block">Current Page</label>
+                <label className="text-sm font-medium mb-2 block">Página Actual</label>
                 <Input
                   type="number"
                   value={selectedBook.current_page}
@@ -237,7 +238,7 @@ export default function Library() {
               </div>
 
               <div>
-                <label className="text-sm font-medium mb-2 block">Total Pages</label>
+                <label className="text-sm font-medium mb-2 block">Total de Páginas</label>
                 <Input
                   type="number"
                   value={selectedBook.total_pages}
@@ -249,12 +250,12 @@ export default function Library() {
             </div>
 
             <div>
-              <label className="text-sm font-medium mb-2 block">Notes</label>
+              <label className="text-sm font-medium mb-2 block">Notas</label>
               <Textarea
                 value={selectedBook.notes || ''}
                 onChange={(e) => setSelectedBook({ ...selectedBook, notes: e.target.value })}
                 onBlur={() => updateBook(selectedBook.id, { notes: selectedBook.notes })}
-                placeholder="Notes about the book..."
+                placeholder="Notas sobre el libro..."
                 className="border-2 border-border min-h-32"
               />
             </div>
@@ -268,42 +269,42 @@ export default function Library() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Library</h1>
-          <p className="text-muted-foreground mt-1">Manage your books and reading progress</p>
+          <h1 className="text-3xl font-bold tracking-tight">Biblioteca</h1>
+          <p className="text-muted-foreground mt-1">Gestiona tus libros y progreso de lectura</p>
         </div>
         <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
           <DialogTrigger asChild>
             <Button className="border-2 border-border">
               <Plus className="w-4 h-4 mr-2" />
-              Add Book
+              Agregar Libro
             </Button>
           </DialogTrigger>
           <DialogContent className="border-2 border-border">
             <DialogHeader>
-              <DialogTitle>Add New Book</DialogTitle>
+              <DialogTitle>Agregar Nuevo Libro</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <Input
-                placeholder="Book title"
+                placeholder="Título del libro"
                 value={newBook.title}
                 onChange={(e) => setNewBook({ ...newBook, title: e.target.value })}
                 className="border-2 border-border"
               />
               <Input
-                placeholder="Cover image URL (optional)"
+                placeholder="URL de portada (opcional)"
                 value={newBook.cover_image}
                 onChange={(e) => setNewBook({ ...newBook, cover_image: e.target.value })}
                 className="border-2 border-border"
               />
               <Input
                 type="number"
-                placeholder="Total pages"
+                placeholder="Total de páginas"
                 value={newBook.total_pages || ''}
                 onChange={(e) => setNewBook({ ...newBook, total_pages: parseInt(e.target.value) || 0 })}
                 className="border-2 border-border"
               />
               <div>
-                <label className="text-sm font-medium mb-2 block">Deadline (optional)</label>
+                <label className="text-sm font-medium mb-2 block">Fecha límite (opcional)</label>
                 <Input
                   type="date"
                   value={newBook.deadline}
@@ -313,7 +314,7 @@ export default function Library() {
               </div>
               <Select value={newBook.subject_id} onValueChange={(v) => setNewBook({ ...newBook, subject_id: v })}>
                 <SelectTrigger className="border-2 border-border">
-                  <SelectValue placeholder="Link to subject (optional)" />
+                  <SelectValue placeholder="Vincular a materia (opcional)" />
                 </SelectTrigger>
                 <SelectContent>
                   {subjects.map((subject) => (
@@ -324,7 +325,7 @@ export default function Library() {
                 </SelectContent>
               </Select>
               <Button onClick={addBook} className="w-full border-2 border-border">
-                Add Book
+                Agregar Libro
               </Button>
             </div>
           </DialogContent>
@@ -335,11 +336,11 @@ export default function Library() {
         <Card className="border-2 border-border">
           <CardContent className="p-12 text-center">
             <BookOpen className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
-            <h3 className="text-lg font-medium mb-2">Your library is empty</h3>
-            <p className="text-muted-foreground mb-4">Add books you want to read</p>
+            <h3 className="text-lg font-medium mb-2">Tu biblioteca está vacía</h3>
+            <p className="text-muted-foreground mb-4">Agrega libros que quieras leer</p>
             <Button onClick={() => setIsAddOpen(true)} className="border-2 border-border">
               <Plus className="w-4 h-4 mr-2" />
-              Add First Book
+              Agregar Primer Libro
             </Button>
           </CardContent>
         </Card>
@@ -371,12 +372,12 @@ export default function Library() {
                       {book.deadline && (
                         <div className={`flex items-center gap-1 mt-2 text-sm ${isOverdue ? 'text-destructive' : 'text-muted-foreground'}`}>
                           <Calendar className="w-3 h-3" />
-                          {format(new Date(book.deadline), 'MMM d, yyyy')}
+                          {format(new Date(book.deadline), "d 'de' MMM, yyyy", { locale: es })}
                         </div>
                       )}
                       {book.total_pages > 0 && (
                         <div className="text-sm text-muted-foreground mt-1">
-                          {book.current_page}/{book.total_pages} pages
+                          {book.current_page}/{book.total_pages} páginas
                         </div>
                       )}
                     </div>

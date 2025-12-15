@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Plus, Languages, Mic, BookOpen, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 export default function EnglishHub() {
   const [logs, setLogs] = useState<EnglishLog[]>([]);
@@ -41,7 +42,7 @@ export default function EnglishHub() {
     });
 
     if (!error) {
-      toast.success('Speaking session logged!');
+      toast.success('¡Sesión de conversación registrada!');
       setNewSpeaking({ topic: '', duration_minutes: 0, notes: '' });
       setIsAddSpeakingOpen(false);
       fetchLogs();
@@ -59,7 +60,7 @@ export default function EnglishHub() {
     });
 
     if (!error) {
-      toast.success('Reading session logged!');
+      toast.success('¡Sesión de lectura registrada!');
       setNewReading({ article_title: '', topic: '', notes: '' });
       setIsAddReadingOpen(false);
       fetchLogs();
@@ -69,7 +70,7 @@ export default function EnglishHub() {
   const deleteLog = async (id: string) => {
     const { error } = await supabase.from('english_logs').delete().eq('id', id);
     if (!error) {
-      toast.success('Log deleted!');
+      toast.success('¡Registro eliminado!');
       fetchLogs();
     }
   };
@@ -81,8 +82,8 @@ export default function EnglishHub() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">English Hub</h1>
-        <p className="text-muted-foreground mt-1">Track your English language learning progress</p>
+        <h1 className="text-3xl font-bold tracking-tight">Inglés</h1>
+        <p className="text-muted-foreground mt-1">Rastrea tu progreso de aprendizaje de inglés</p>
       </div>
 
       {/* Stats */}
@@ -94,7 +95,7 @@ export default function EnglishHub() {
                 <Mic className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Speaking Sessions</p>
+                <p className="text-sm text-muted-foreground">Sesiones de Conversación</p>
                 <p className="text-2xl font-bold">{speakingLogs.length}</p>
               </div>
             </div>
@@ -108,7 +109,7 @@ export default function EnglishHub() {
                 <BookOpen className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Articles Read</p>
+                <p className="text-sm text-muted-foreground">Artículos Leídos</p>
                 <p className="text-2xl font-bold">{readingLogs.length}</p>
               </div>
             </div>
@@ -122,7 +123,7 @@ export default function EnglishHub() {
                 <Languages className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Speaking Time</p>
+                <p className="text-sm text-muted-foreground">Tiempo Hablando</p>
                 <p className="text-2xl font-bold">{Math.floor(totalSpeakingMinutes / 60)}h {totalSpeakingMinutes % 60}m</p>
               </div>
             </div>
@@ -134,11 +135,11 @@ export default function EnglishHub() {
         <TabsList className="border-2 border-border bg-secondary w-full justify-start">
           <TabsTrigger value="speaking" className="flex items-center gap-2">
             <Mic className="w-4 h-4" />
-            Speaking
+            Conversación
           </TabsTrigger>
           <TabsTrigger value="reading" className="flex items-center gap-2">
             <BookOpen className="w-4 h-4" />
-            Reading
+            Lectura
           </TabsTrigger>
         </TabsList>
 
@@ -148,35 +149,35 @@ export default function EnglishHub() {
               <DialogTrigger asChild>
                 <Button className="border-2 border-border">
                   <Plus className="w-4 h-4 mr-2" />
-                  Log Speaking
+                  Registrar Conversación
                 </Button>
               </DialogTrigger>
               <DialogContent className="border-2 border-border">
                 <DialogHeader>
-                  <DialogTitle>Log Speaking Session</DialogTitle>
+                  <DialogTitle>Registrar Sesión de Conversación</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4 py-4">
                   <Input
-                    placeholder="Topic discussed"
+                    placeholder="Tema discutido"
                     value={newSpeaking.topic}
                     onChange={(e) => setNewSpeaking({ ...newSpeaking, topic: e.target.value })}
                     className="border-2 border-border"
                   />
                   <Input
                     type="number"
-                    placeholder="Duration (minutes)"
+                    placeholder="Duración (minutos)"
                     value={newSpeaking.duration_minutes || ''}
                     onChange={(e) => setNewSpeaking({ ...newSpeaking, duration_minutes: parseInt(e.target.value) || 0 })}
                     className="border-2 border-border"
                   />
                   <Textarea
-                    placeholder="Notes (optional)"
+                    placeholder="Notas (opcional)"
                     value={newSpeaking.notes}
                     onChange={(e) => setNewSpeaking({ ...newSpeaking, notes: e.target.value })}
                     className="border-2 border-border"
                   />
                   <Button onClick={addSpeakingLog} className="w-full border-2 border-border">
-                    Log Session
+                    Registrar Sesión
                   </Button>
                 </div>
               </DialogContent>
@@ -187,8 +188,8 @@ export default function EnglishHub() {
             <Card className="border-2 border-border">
               <CardContent className="p-12 text-center">
                 <Mic className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
-                <h3 className="text-lg font-medium mb-2">No speaking sessions yet</h3>
-                <p className="text-muted-foreground mb-4">Log your English speaking practice</p>
+                <h3 className="text-lg font-medium mb-2">No hay sesiones de conversación</h3>
+                <p className="text-muted-foreground mb-4">Registra tu práctica de conversación en inglés</p>
               </CardContent>
             </Card>
           ) : (
@@ -200,7 +201,7 @@ export default function EnglishHub() {
                       <div>
                         <h3 className="font-bold">{log.topic}</h3>
                         <p className="text-sm text-muted-foreground">
-                          {format(new Date(log.created_at), 'MMM d, yyyy • HH:mm')} • {log.duration_minutes} minutes
+                          {format(new Date(log.created_at), "d 'de' MMM, yyyy • HH:mm", { locale: es })} • {log.duration_minutes} minutos
                         </p>
                         {log.notes && <p className="text-sm mt-2">{log.notes}</p>}
                       </div>
@@ -226,34 +227,34 @@ export default function EnglishHub() {
               <DialogTrigger asChild>
                 <Button className="border-2 border-border">
                   <Plus className="w-4 h-4 mr-2" />
-                  Log Reading
+                  Registrar Lectura
                 </Button>
               </DialogTrigger>
               <DialogContent className="border-2 border-border">
                 <DialogHeader>
-                  <DialogTitle>Log Reading Session</DialogTitle>
+                  <DialogTitle>Registrar Sesión de Lectura</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4 py-4">
                   <Input
-                    placeholder="Article/Book title"
+                    placeholder="Título del artículo/libro"
                     value={newReading.article_title}
                     onChange={(e) => setNewReading({ ...newReading, article_title: e.target.value })}
                     className="border-2 border-border"
                   />
                   <Input
-                    placeholder="Topic/Category"
+                    placeholder="Tema/Categoría"
                     value={newReading.topic}
                     onChange={(e) => setNewReading({ ...newReading, topic: e.target.value })}
                     className="border-2 border-border"
                   />
                   <Textarea
-                    placeholder="Notes (optional)"
+                    placeholder="Notas (opcional)"
                     value={newReading.notes}
                     onChange={(e) => setNewReading({ ...newReading, notes: e.target.value })}
                     className="border-2 border-border"
                   />
                   <Button onClick={addReadingLog} className="w-full border-2 border-border">
-                    Log Reading
+                    Registrar Lectura
                   </Button>
                 </div>
               </DialogContent>
@@ -264,8 +265,8 @@ export default function EnglishHub() {
             <Card className="border-2 border-border">
               <CardContent className="p-12 text-center">
                 <BookOpen className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
-                <h3 className="text-lg font-medium mb-2">No reading logs yet</h3>
-                <p className="text-muted-foreground mb-4">Track articles and books you read in English</p>
+                <h3 className="text-lg font-medium mb-2">No hay registros de lectura</h3>
+                <p className="text-muted-foreground mb-4">Registra artículos y libros que leas en inglés</p>
               </CardContent>
             </Card>
           ) : (
@@ -277,7 +278,7 @@ export default function EnglishHub() {
                       <div>
                         {log.article_title && <h3 className="font-bold">{log.article_title}</h3>}
                         <p className="text-sm text-muted-foreground">
-                          {log.topic} • {format(new Date(log.created_at), 'MMM d, yyyy')}
+                          {log.topic} • {format(new Date(log.created_at), "d 'de' MMM, yyyy", { locale: es })}
                         </p>
                         {log.notes && <p className="text-sm mt-2">{log.notes}</p>}
                       </div>

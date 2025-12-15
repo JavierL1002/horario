@@ -32,18 +32,18 @@ export function PomodoroCompletionModal() {
     <Dialog open={showCompletionModal} onOpenChange={setShowCompletionModal}>
       <DialogContent className="border-2 border-border">
         <DialogHeader>
-          <DialogTitle className="text-xl font-bold">🎉 Pomodoro Complete!</DialogTitle>
+          <DialogTitle className="text-xl font-bold">🎉 ¡Pomodoro Completado!</DialogTitle>
         </DialogHeader>
         
         <div className="space-y-4 py-4">
-          <p className="text-muted-foreground">Great job! What did you study during this session?</p>
+          <p className="text-muted-foreground">¡Buen trabajo! ¿Qué estudiaste durante esta sesión?</p>
           
           {!currentSession?.subjectId && (
             <div>
-              <label className="text-sm font-medium mb-2 block">Subject (optional)</label>
+              <label className="text-sm font-medium mb-2 block">Materia (opcional)</label>
               <Select value={selectedSubject} onValueChange={setSelectedSubject}>
                 <SelectTrigger className="border-2 border-border">
-                  <SelectValue placeholder="Select a subject" />
+                  <SelectValue placeholder="Selecciona una materia" />
                 </SelectTrigger>
                 <SelectContent>
                   {subjects.map((subject) => (
@@ -57,11 +57,11 @@ export function PomodoroCompletionModal() {
           )}
 
           <div>
-            <label className="text-sm font-medium mb-2 block">Notes (optional)</label>
+            <label className="text-sm font-medium mb-2 block">Notas (opcional)</label>
             <Textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="What did you accomplish?"
+              placeholder="¿Qué lograste?"
               className="border-2 border-border resize-none"
               rows={3}
             />
@@ -70,10 +70,10 @@ export function PomodoroCompletionModal() {
 
         <DialogFooter className="gap-2">
           <Button variant="outline" onClick={handleSkip} className="border-2 border-border">
-            Skip
+            Omitir
           </Button>
           <Button onClick={handleSave} className="border-2 border-border">
-            Save Session
+            Guardar Sesión
           </Button>
         </DialogFooter>
       </DialogContent>

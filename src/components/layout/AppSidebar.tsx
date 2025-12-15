@@ -24,13 +24,13 @@ import {
 import { GlobalPomodoroWidget } from '@/components/pomodoro/GlobalPomodoroWidget';
 
 const menuItems = [
-  { title: 'Dashboard', url: '/', icon: Home },
-  { title: 'Research Lab', url: '/research', icon: FlaskConical },
-  { title: 'Library', url: '/library', icon: BookOpen },
-  { title: 'University', url: '/university', icon: GraduationCap },
-  { title: 'English Hub', url: '/english', icon: Languages },
-  { title: 'Tasks', url: '/tasks', icon: ListTodo },
-  { title: 'Statistics', url: '/stats', icon: BarChart3 },
+  { title: 'Inicio', url: '/', icon: Home },
+  { title: 'Investigación', url: '/research', icon: FlaskConical },
+  { title: 'Biblioteca', url: '/library', icon: BookOpen },
+  { title: 'Universidad', url: '/university', icon: GraduationCap },
+  { title: 'Inglés', url: '/english', icon: Languages },
+  { title: 'Tareas', url: '/tasks', icon: ListTodo },
+  { title: 'Estadísticas', url: '/stats', icon: BarChart3 },
 ];
 
 export function AppSidebar() {
@@ -43,7 +43,7 @@ export function AppSidebar() {
           </div>
           <div>
             <h1 className="font-bold text-lg tracking-tight">STUDY OS</h1>
-            <p className="text-xs text-muted-foreground">Research & Learn</p>
+            <p className="text-xs text-muted-foreground">Estudia e Investiga</p>
           </div>
         </div>
       </SidebarHeader>
@@ -51,7 +51,7 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel className="text-xs font-bold uppercase tracking-wider px-4">
-            Navigation
+            Navegación
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>

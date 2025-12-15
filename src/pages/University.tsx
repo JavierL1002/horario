@@ -39,7 +39,7 @@ export default function University() {
     });
 
     if (!error) {
-      toast.success('Subject added!');
+      toast.success('¡Materia agregada!');
       setNewSubject({ name: '', total_readings: 0, color: '#3B82F6' });
       setIsAddOpen(false);
       fetchSubjects();
@@ -49,7 +49,7 @@ export default function University() {
   const updateSubject = async (id: string, updates: Partial<Subject>) => {
     const { error } = await supabase.from('subjects').update(updates).eq('id', id);
     if (!error) {
-      toast.success('Subject updated!');
+      toast.success('¡Materia actualizada!');
       setEditingSubject(null);
       fetchSubjects();
     }
@@ -58,14 +58,14 @@ export default function University() {
   const deleteSubject = async (id: string) => {
     const { error } = await supabase.from('subjects').delete().eq('id', id);
     if (!error) {
-      toast.success('Subject removed!');
+      toast.success('¡Materia eliminada!');
       fetchSubjects();
     }
   };
 
   const startPomodoroForSubject = (subject: Subject) => {
     startTimer({ subjectId: subject.id, type: 'study' });
-    toast.success(`Started Pomodoro for ${subject.name}`);
+    toast.success(`Pomodoro iniciado para ${subject.name}`);
   };
 
   const colorOptions = [
@@ -76,30 +76,30 @@ export default function University() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">University</h1>
-          <p className="text-muted-foreground mt-1">Track your subjects and readings</p>
+          <h1 className="text-3xl font-bold tracking-tight">Universidad</h1>
+          <p className="text-muted-foreground mt-1">Rastrea tus materias y lecturas</p>
         </div>
         <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
           <DialogTrigger asChild>
             <Button className="border-2 border-border">
               <Plus className="w-4 h-4 mr-2" />
-              Add Subject
+              Agregar Materia
             </Button>
           </DialogTrigger>
           <DialogContent className="border-2 border-border">
             <DialogHeader>
-              <DialogTitle>Add New Subject</DialogTitle>
+              <DialogTitle>Agregar Nueva Materia</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <Input
-                placeholder="Subject name"
+                placeholder="Nombre de la materia"
                 value={newSubject.name}
                 onChange={(e) => setNewSubject({ ...newSubject, name: e.target.value })}
                 className="border-2 border-border"
               />
               <Input
                 type="number"
-                placeholder="Total readings/materials"
+                placeholder="Total de lecturas/materiales"
                 value={newSubject.total_readings || ''}
                 onChange={(e) => setNewSubject({ ...newSubject, total_readings: parseInt(e.target.value) || 0 })}
                 className="border-2 border-border"
@@ -118,7 +118,7 @@ export default function University() {
                 </div>
               </div>
               <Button onClick={addSubject} className="w-full border-2 border-border">
-                Add Subject
+                Agregar Materia
               </Button>
             </div>
           </DialogContent>
@@ -129,19 +129,19 @@ export default function University() {
       <Dialog open={!!editingSubject} onOpenChange={(open) => !open && setEditingSubject(null)}>
         <DialogContent className="border-2 border-border">
           <DialogHeader>
-            <DialogTitle>Edit Subject</DialogTitle>
+            <DialogTitle>Editar Materia</DialogTitle>
           </DialogHeader>
           {editingSubject && (
             <div className="space-y-4 py-4">
               <Input
-                placeholder="Subject name"
+                placeholder="Nombre de la materia"
                 value={editingSubject.name}
                 onChange={(e) => setEditingSubject({ ...editingSubject, name: e.target.value })}
                 className="border-2 border-border"
               />
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Completed</label>
+                  <label className="text-sm font-medium mb-2 block">Completadas</label>
                   <Input
                     type="number"
                     value={editingSubject.completed_readings}
@@ -176,7 +176,7 @@ export default function University() {
                 onClick={() => updateSubject(editingSubject.id, editingSubject)} 
                 className="w-full border-2 border-border"
               >
-                Save Changes
+                Guardar Cambios
               </Button>
             </div>
           )}
@@ -187,11 +187,11 @@ export default function University() {
         <Card className="border-2 border-border">
           <CardContent className="p-12 text-center">
             <GraduationCap className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
-            <h3 className="text-lg font-medium mb-2">No subjects added</h3>
-            <p className="text-muted-foreground mb-4">Add your university subjects to track progress</p>
+            <h3 className="text-lg font-medium mb-2">No hay materias agregadas</h3>
+            <p className="text-muted-foreground mb-4">Agrega tus materias universitarias para rastrear el progreso</p>
             <Button onClick={() => setIsAddOpen(true)} className="border-2 border-border">
               <Plus className="w-4 h-4 mr-2" />
-              Add First Subject
+              Agregar Primera Materia
             </Button>
           </CardContent>
         </Card>
@@ -213,7 +213,7 @@ export default function University() {
                     <div className="flex-1">
                       <h3 className="font-bold text-lg">{subject.name}</h3>
                       <p className="text-sm text-muted-foreground">
-                        {subject.completed_readings} / {subject.total_readings} readings
+                        {subject.completed_readings} / {subject.total_readings} lecturas
                       </p>
                     </div>
                     <div className="flex gap-2">
@@ -244,7 +244,7 @@ export default function University() {
                   </div>
                   <div className="space-y-2">
                     <div className="flex justify-between text-sm">
-                      <span>Progress</span>
+                      <span>Progreso</span>
                       <span className="font-mono">{progress}%</span>
                     </div>
                     <Progress value={progress} className="h-2 border-2 border-border" />

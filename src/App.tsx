@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { MainLayout } from "@/components/layout/MainLayout";
+import { AuthGate } from "@/components/auth/AuthGate";
 import Dashboard from "./pages/Dashboard";
 import ResearchLab from "./pages/ResearchLab";
 import Library from "./pages/Library";
@@ -22,18 +23,20 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <div className="dark">
-          <MainLayout>
-            <Routes>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/research" element={<ResearchLab />} />
-              <Route path="/library" element={<Library />} />
-              <Route path="/university" element={<University />} />
-              <Route path="/english" element={<EnglishHub />} />
-              <Route path="/tasks" element={<Tasks />} />
-              <Route path="/stats" element={<Statistics />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </MainLayout>
+          <AuthGate>
+            <MainLayout>
+              <Routes>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/research" element={<ResearchLab />} />
+                <Route path="/library" element={<Library />} />
+                <Route path="/university" element={<University />} />
+                <Route path="/english" element={<EnglishHub />} />
+                <Route path="/tasks" element={<Tasks />} />
+                <Route path="/stats" element={<Statistics />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </MainLayout>
+          </AuthGate>
         </div>
       </BrowserRouter>
     </TooltipProvider>

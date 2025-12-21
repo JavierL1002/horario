@@ -22,8 +22,7 @@ export default function Tasks() {
     title: '', 
     description: '', 
     due_date: '', 
-    subject_id: '',
-    priority: 0 
+    subject_id: ''
   });
 
   useEffect(() => {
@@ -53,7 +52,6 @@ export default function Tasks() {
         description: newTask.description || null,
         due_date: newTask.due_date || null,
         subject_id: newTask.subject_id || null,
-        priority: newTask.priority,
       });
 
       if (error) {
@@ -63,7 +61,7 @@ export default function Tasks() {
       }
 
       toast.success('¡Tarea agregada!');
-      setNewTask({ title: '', description: '', due_date: '', subject_id: '', priority: 0 });
+      setNewTask({ title: '', description: '', due_date: '', subject_id: '' });
       setIsAddOpen(false);
       fetchTasks();
     } catch (err) {
@@ -98,15 +96,7 @@ export default function Tasks() {
     return true;
   });
 
-  const getTaskUrgencyClass = (task: Task) => {
-    if (task.completed) return 'border-l-muted';
-    if (!task.due_date) return 'border-l-border';
-    
-    const dueDate = new Date(task.due_date);
-    if (isBefore(dueDate, startOfDay(new Date()))) return 'border-l-destructive';
-    if (isToday(dueDate)) return 'border-l-chart-1';
-    return 'border-l-chart-2';
-  };
+  
 
   return (
     <div className="space-y-6">
@@ -163,19 +153,7 @@ export default function Tasks() {
                   ))}
                 </SelectContent>
               </Select>
-              <Select 
-                value={newTask.priority.toString()} 
-                onValueChange={(v) => setNewTask({ ...newTask, priority: parseInt(v) })}
-              >
-                <SelectTrigger className="border-2 border-border">
-                  <SelectValue placeholder="Prioridad" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="0">Prioridad Baja</SelectItem>
-                  <SelectItem value="1">Prioridad Media</SelectItem>
-                  <SelectItem value="2">Prioridad Alta</SelectItem>
-                </SelectContent>
-              </Select>
+              
               <Button onClick={addTask} className="w-full border-2 border-border">
                 Agregar Tarea
               </Button>
@@ -237,7 +215,7 @@ export default function Tasks() {
             return (
               <Card 
                 key={task.id} 
-                className={`border-2 border-border border-l-4 ${getTaskUrgencyClass(task)} ${task.completed ? 'opacity-60' : ''}`}
+                className={`border-2 border-border border-l-4 ${task.completed ? 'opacity-60 border-l-muted' : isOverdue ? 'border-l-destructive' : isDueToday ? 'border-l-yellow-500' : 'border-l-primary'}`}
               >
                 <CardContent className="p-4">
                   <div className="flex items-start gap-4">
@@ -255,7 +233,7 @@ export default function Tasks() {
                       )}
                       <div className="flex items-center gap-3 mt-2 flex-wrap">
                         {task.due_date && (
-                          <span className={`flex items-center gap-1 text-sm ${isOverdue ? 'text-destructive font-bold' : isDueToday ? 'text-chart-1 font-medium' : 'text-muted-foreground'}`}>
+                          <span className={`flex items-center gap-1 text-sm ${isOverdue ? 'text-destructive font-bold' : isDueToday ? 'text-yellow-500 font-medium' : 'text-muted-foreground'}`}>
                             <Calendar className="w-3 h-3" />
                             {isOverdue && 'ATRASADA: '}
                             {isDueToday && 'HOY: '}

@@ -47,19 +47,28 @@ export default function Tasks() {
   const addTask = async () => {
     if (!newTask.title.trim()) return;
     
-    const { error } = await supabase.from('tasks').insert({
-      title: newTask.title,
-      description: newTask.description || null,
-      due_date: newTask.due_date || null,
-      subject_id: newTask.subject_id || null,
-      priority: newTask.priority,
-    });
+    try {
+      const { error } = await supabase.from('tasks').insert({
+        title: newTask.title,
+        description: newTask.description || null,
+        due_date: newTask.due_date || null,
+        subject_id: newTask.subject_id || null,
+        priority: newTask.priority,
+      });
 
-    if (!error) {
+      if (error) {
+        console.error('Error al agregar tarea:', error);
+        toast.error(`Error al agregar tarea: ${error.message}`);
+        return;
+      }
+
       toast.success('¡Tarea agregada!');
       setNewTask({ title: '', description: '', due_date: '', subject_id: '', priority: 0 });
       setIsAddOpen(false);
       fetchTasks();
+    } catch (err) {
+      console.error('Error inesperado al agregar tarea:', err);
+      toast.error('Error inesperado al agregar tarea');
     }
   };
 
